@@ -15,6 +15,15 @@
       - haproxy
     state: present
 
+- name: Install packages Debian
+  when: ansible_os_family == "Debian"
+  ansible.builtin.apt:
+    name:
+      - keepalived
+      - haproxy
+    state: present
+    update_cache: yes
+
 - name: Copy keepalived.conf to master
   ansible.builtin.template:
     src: keepalived.j2
@@ -33,7 +42,7 @@
 - name: Enable keepalived and haproxy
   ansible.builtin.service:
     name: "{{ item }}"
-    state: enabled
+    state: started
     enabled: true
   with_items:
     - keepalived
